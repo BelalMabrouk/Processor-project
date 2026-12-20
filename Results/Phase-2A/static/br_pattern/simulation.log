@@ -1,0 +1,6 @@
+METRICS retired=146 branches=64 misses=47
+tb_core: EBREAK retired at PC=0x00000018 after 243 cycles (tb/programs/br_pattern.hex)
+- tb\tb_core.sv:88: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.034 2025-02-24
+- Verilator: $finish at 2us; walltime 0.019 s; speed 0.000 s/s
+- Verilator: cpu 0.000 s on 1 threads; alloced 7 MB

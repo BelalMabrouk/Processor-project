@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RV32I Lab</title><link rel="stylesheet" href="/lab.css">
+<header><strong><svg width="31" height="31" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="5" width="22" height="22" rx="5"/><path d="M1 12h4m-4 8h4m22-8h4m-4 8h4M12 1v4m8-4v4M12 27v4m8-4v4M9 17h4l3-7 3 12 2-5h3"/></svg> RV32I Lab</strong><span class="sub">Five-stage processor</span><div class="spacer"></div><span id="status"></span><button id="all">Run all · 150</button><button class="primary" id="run">▶ &nbsp; Run test</button></header>
+<div class="layout"><aside><select id="compact" aria-label="Phase and test"></select><label>Test library <small>30</small></label><input id="search" placeholder="Search programs…" type="search"><nav id="list"></nav></aside>
+<main><div id="error" hidden></div>
+<div class="line"><div><div id="phase" class="kicker"></div><h1 id="name"></h1></div>
+<div class="spacer"></div><div><label>Data source</label><select id="source"><option value="trace">Original results</option><option value="latest">New runs</option></select></div>
+<div><label>Configuration</label><select id="mode"></select></div></div>
+<div id="goal"></div>
+<div id="metrics"></div>
+<div class="tabs" id="tabs"></div>
+<div id="dashboard">
+<section id="playback">
+<div class="line controls"><button id="prev" title="Previous cycle">◀</button><button class="primary" id="play">▶ Play</button><button id="next" title="Next cycle">▶</button><b id="position"></b><input type="range" id="slider" min="1" value="1"><select id="speed"><option value="1200">0.5×</option><option value="600" selected>1×</option><option value="200">3×</option></select><button id="event">Next event ↦</button></div>
+<div id="pipeline"></div><div id="explain"></div>
+</section>
+<div id="view"></div>
+</div>
+<footer id="foot"></footer></main></div>
+<script src="/lab.js"></script></html>

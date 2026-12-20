@@ -1,0 +1,2 @@
+time_ps,trap_ex,idex_pc_q,redirect_pc,exmem_valid_q,memwb_valid_q
+65000,1,12,256,1,1

@@ -1,5 +1,6 @@
 obj_dir/
 obj_local/
+/Results/GUI/
 *.vcd
 *.fst
 retire_log.txt

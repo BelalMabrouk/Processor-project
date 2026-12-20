@@ -1,0 +1,13 @@
+python3 sw/run_test.py tb/programs/sample_hazards.s --sim obj_dir/Vtb_core --max-cycles 1000
+asm.py: assembled 8 instructions -> tb/programs/sample_hazards.hex
+tb_core: EBREAK retired at PC=0x0000001c after 12 cycles (tb/programs/sample_hazards.hex)
+- tb/tb_core.sv:72: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.032 2025-01-01
+- Verilator: $finish at 140ns; walltime 0.001 s; speed 145.951 us/s
+- Verilator: cpu 0.001 s on 1 threads; alloced 17 MB
+golden_model: halted (EBREAK at PC=0x0000001c)
+golden_model: 7 retirements written to golden_log.txt
+== Assembling tb/programs/sample_hazards.s -> tb/programs/sample_hazards.hex ==
+== Running RTL simulation on tb/programs/sample_hazards.hex ==
+== Running golden model on tb/programs/sample_hazards.hex ==
+PASS: tb/programs/sample_hazards.hex matches golden_model.py (7 retirements).

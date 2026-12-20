@@ -1,0 +1,10 @@
+phase,program,instructions,cycles,stall_cycles,trace_records,ebreak_pc,verilator,modelsim
+0,phase0_basic,20,23,0,10,0x0000004c,PASS,PASS
+1,sample_hazards,8,12,1,7,0x0000001c,PASS,PASS
+1,haz_exmem,3,6,0,2,0x00000008,PASS,PASS
+1,haz_immediate,3,6,0,2,0x00000008,PASS,PASS
+1,haz_load_use,5,9,1,4,0x00000010,PASS,PASS
+1,haz_memwb,4,7,0,3,0x0000000c,PASS,PASS
+1,haz_priority,4,7,0,3,0x0000000c,PASS,PASS
+1,haz_store,6,10,1,5,0x00000014,PASS,PASS
+1,haz_x0,7,10,0,4,0x00000018,PASS,PASS

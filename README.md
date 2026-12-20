@@ -2,12 +2,41 @@
 
 This five-stage SystemVerilog processor uses a Python reference model to verify architectural register writes and stores.
 
+## RV32I Lab
+
+Run `python3 Simulator/lab.py` from the repository root with Python 3.10+
+or double-click **Open RV32I Lab.cmd** on Windows with Python on PATH.
+Open [the local viewer](http://127.0.0.1:8732/) and keep the terminal open.
+Press Ctrl+C in the terminal to stop the server.
+
+**Original results** replays the [recorded data](Results/README.md) for
+30 programs across five configurations without a compiler or external packages.
+Choose a test and step through the pipeline. The viewer starts at a relevant
+event. Move the slider to cycle 1 to start from the beginning. Signals are
+sampled immediately before each rising edge. Registers and stored words show
+the state after that edge. The write log records stores at WB. The metrics
+cover the full run. Compare modes shows the same program under each setup.
+
+The library groups tests by teaching phase. All five configurations replay the
+final Phase 3 RTL. Earlier milestone logs are in the verification notebook.
+The GUI reads the original assembly snapshot and VCDs from Results/evidence.zip.
+
+**Run test** and **Run all** require a current Verilator binary. Run
+`make build` first. The viewer uses the newest build in obj_dir or obj_local,
+assembles a temporary copy of the requested source, checks the result with
+the Python model and saves the latest successful run separately in Results/GUI.
+Switch back to Original results to compare against the archived data.
+
+## Implementation
+
 | Phase | Changes |
 |---|---|
 | 0 | Added a hazard-free assembly program to verify the original datapath. |
 | 1 | Implemented operand forwarding and load-use stalls in [hazard_unit.sv](rtl/hazard_unit.sv), updated source decoding in [id_stage.sv](rtl/id_stage.sv), and added seven [directed tests](tb/programs). |
+| 2 | Added six conditional branches, precise traps, a two-bit BHT and a tagged BTB. |
+| 3 | Integrated the data cache, TLB and page walker. |
 
-Phase 2 adds conditional branches, prediction and precise traps. See the measurements below.
+See the [phase reports and measurements](Results/README.md) for detailed verification evidence.
 
 ## Verification results
 

@@ -4,3 +4,6 @@
 *.s text eol=lf
 *.hex text eol=lf
 Makefile text eol=lf
+*.zip binary
+*.cmd text eol=crlf
+Results/**/*.vcd binary

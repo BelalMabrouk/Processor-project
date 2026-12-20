@@ -1,0 +1,26 @@
+Reading pref.tcl
+
+# 2020.1
+
+# vsim -c -onfinish exit work.tb_core "+PROGRAM=phase0_basic.hex" -do "run -all; quit -f"
+# Start time: 16:41:30 on Dec 20,2026
+# Loading sv_std.std
+# Loading work.tb_core
+# Loading work.rv32i_pkg
+# Loading work.core_top
+# Loading work.if_stage
+# Loading work.imem
+# Loading work.id_stage
+# Loading work.regfile
+# Loading work.ex_stage
+# Loading work.alu
+# Loading work.mem_stage
+# Loading work.dmem
+# Loading work.wb_stage
+# Loading work.hazard_unit
+# run -all
+# tb_core: EBREAK retired at PC=0x0000004c after 23 cycles (phase0_basic.hex)
+# ** Note: $finish    : ../Processor-project/tb/tb_core.sv(72)
+#    Time: 255 ns  Iteration: 1  Instance: /tb_core
+# End time: 16:41:31 on Dec 20,2026, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
