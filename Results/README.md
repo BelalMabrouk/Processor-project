@@ -10,6 +10,7 @@ These records support the final report and demo. All tests start from reset. The
 | [Phase 2B](Phase-2B/Report.md) | Precise traps | 23 programs |
 | [Phase 2C](Phase-2C/Report.md) | Predictor comparison | 23 programs in each of 2 modes |
 | [Phase 3](Phase-3/Report.md) | Cache and translation | 30 programs in each of 5 modes |
+| [Bonus](Bonus/Report.md) | Pipeline assertions and functional coverage | 150 runs, 31 of 31 named points hit |
 
 ## Reproduce the measurements
 

@@ -131,6 +131,13 @@ ideal data memory. In Phase 2 mode names without a memory suffix disable both.
 All four loops retire 99 instructions and issue 32 data requests. The
 baseline has zero wait states, so each cache or translation miss adds cycles.
 
+### Bonus verification
+
+Run `make bonus` to build a separate Verilator simulator with assertions and
+coverage enabled. All 150 runs passed 15 pipeline assertions and exercised
+31 of 31 named functional coverage points. See the [bonus report](Results/Bonus/Report.md)
+for the negative control, per-test counts and coverage scope.
+
 ## Project resources
 
 - [Course starter repository and setup guide](https://github.com/helmenier-cufe-fa26/eecg341-rv32i-core)

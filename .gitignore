@@ -1,5 +1,8 @@
 obj_dir/
 obj_local/
+obj_bonus/
+coverage.dat
+bonus_runs/
 /Results/GUI/
 *.vcd
 *.fst

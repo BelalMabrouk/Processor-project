@@ -63,7 +63,7 @@ def edges(path):
 def simulate(mode, name):
     sim = max((p for p in builds if p.is_file()), key=lambda p:p.stat().st_mtime, default=None)
     if not __debug__ or sim is None or any(p.stat().st_mtime > sim.stat().st_mtime
-            for folder in ('rtl','tb') for p in (ROOT/folder).glob('*.sv')):
+            for folder in ('rtl','tb') for p in (ROOT/folder).glob('*.sv*')):
         raise RuntimeError('Rebuild with make build from the repository root before running live tests.')
     OUTPUT.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(dir=OUTPUT) as temp:

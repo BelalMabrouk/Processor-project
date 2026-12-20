@@ -33,17 +33,16 @@ TB_SRCS  = tb/tb_core.sv
 VFLAGS = --binary --timing --trace --assert -Wall \
          --timescale 1ns/1ps \
          -Wno-DECLFILENAME -Wno-UNUSEDSIGNAL -Wno-UNUSEDPARAM \
-         --top-module $(TOP_MODULE) \
-         --Mdir $(BUILD_DIR)
+         --top-module $(TOP_MODULE)
 
-.PHONY: all build test assemble clean
+.PHONY: all build test assemble clean bonus
 
 all: test
 
 build: $(SIM_BIN)
 
-$(SIM_BIN): $(RTL_SRCS) $(TB_SRCS)
-	$(VERILATOR) $(VFLAGS) $(RTL_SRCS) $(TB_SRCS)
+$(SIM_BIN): $(RTL_SRCS) $(TB_SRCS) tb/bonus.svh
+	$(VERILATOR) $(VFLAGS) --Mdir $(BUILD_DIR) $(RTL_SRCS) $(TB_SRCS)
 
 test: build
 	$(PYTHON) sw/run_test.py $(PROGRAM) --sim $(SIM_BIN) --max-cycles $(MAX_CYCLES)
@@ -51,5 +50,14 @@ test: build
 assemble:
 	$(PYTHON) sw/asm.py $(PROGRAM)
 
+# Keep coverage instrumentation separate from the ordinary simulator.
+BONUS_BIN = obj_bonus/V$(TOP_MODULE)
+$(BONUS_BIN): $(RTL_SRCS) $(TB_SRCS) tb/bonus.svh Makefile
+	$(VERILATOR) $(VFLAGS) --coverage --Mdir obj_bonus $(RTL_SRCS) $(TB_SRCS)
+
+bonus: $(BONUS_BIN)
+	$(PYTHON) sw/regress.py --sim $(BONUS_BIN) --out bonus_runs
+	$(PYTHON) sw/bonus.py
+
 clean:
-	rm -rf $(BUILD_DIR) *.vcd retire_log.txt golden_log.txt
+	rm -rf $(BUILD_DIR) obj_bonus bonus_runs *.vcd coverage.dat retire_log.txt golden_log.txt
