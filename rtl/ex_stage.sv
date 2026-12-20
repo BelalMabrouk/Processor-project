@@ -53,13 +53,22 @@ module ex_stage import rv32i_pkg::*; (
       .result(alu_result)
   );
 
-  // JAL target  = PC + imm
-  // JALR target = (rs1 + imm) & ~1
-  // Phase 2: Add branch comparator using rs1_fwd, rs2_fwd, ctrl.branch_funct3
+  // Compare both bypassed sources before the immediate mux.
   always_comb begin
+    jump_target = pc + imm;
     jump_taken = ctrl.is_jump;
-    if (ctrl.opa_sel == OP_A_RS1) jump_target = (rs1_fwd + imm) & ~32'd1;
-    else                          jump_target = pc + imm;
+    if (ctrl.is_jump && ctrl.opa_sel == OP_A_RS1)
+      jump_target = (rs1_fwd + imm) & ~32'd1;
+    if (ctrl.is_branch) begin
+      case (ctrl.branch_funct3)
+        3'b000: jump_taken = rs1_fwd == rs2_fwd;
+        3'b001: jump_taken = rs1_fwd != rs2_fwd;
+        3'b100: jump_taken = $signed(rs1_fwd) < $signed(rs2_fwd);
+        3'b101: jump_taken = $signed(rs1_fwd) >= $signed(rs2_fwd);
+        3'b110: jump_taken = rs1_fwd < rs2_fwd;
+        3'b111: jump_taken = rs1_fwd >= rs2_fwd;
+        default: jump_taken = 1'b0;
+      endcase
+    end
   end
-
 endmodule : ex_stage
