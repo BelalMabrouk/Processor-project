@@ -1,5 +1,5 @@
 // ============================================================
-// ex_stage.sv — ALU, forwarding muxes, and JAL/JALR target
+// ex_stage.sv — ALU, forwarding muxes, branch and jump target
 // resolution.
 //
 // fwd_a_sel / fwd_b_sel encodings (from hazard_unit.sv):

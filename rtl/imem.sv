@@ -3,7 +3,7 @@
 //
 // Loaded by tb/tb_core.sv via $readmemh into:
 //   dut.if_stage_inst.imem_inst.mem
-// Phase 3 places an instruction cache / TLB in front of this.
+// Instruction fetch stays ideal. The hierarchy models data accesses.
 // ============================================================
 module imem #(
     parameter int DEPTH = 4096

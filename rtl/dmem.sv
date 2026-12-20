@@ -1,7 +1,7 @@
 // ============================================================
 // dmem.sv — Byte-addressed, little-endian data memory.
 // size: 00 = byte, 01 = half, 10 = word.
-// Phase 3 places a data cache / TLB in front of this.
+// Backing store for the optional data hierarchy.
 // ============================================================
 module dmem #(
     parameter int BYTES = 16384

@@ -70,6 +70,38 @@ Miss rate counts incorrect next PCs among conditional branches only.
 | sample_branch | 20 | 31 / 1.55 / 4 of 5 | 27 / 1.35 / 2 of 5 |
 | br_pattern | 146 | 243 / 1.6644 / 47 of 64 | 217 / 1.4863 / 34 of 64 |
 
+### Phase 3
+
+The default simulation enables dynamic prediction, a 256-byte direct-mapped
+write-through, write-allocate data cache and a four-entry FIFO data TLB.
+The data memory covers 0x0000 through 0x3fff. Each cache miss reads four
+words in four cycles. Each TLB miss reads one of 16 page table entries
+and installs it in two cycles. The 1 KiB page offset is preserved. All
+pages are read/write and mapped by VPN XOR 5. Instruction fetch stays ideal.
+
+```sh
+make build
+python3 sw/regress.py --out ../phase3
+make test PROGRAM=tb/programs/mem_partial.s
+```
+
+The suite runs 30 programs in five configurations (150 passes on Verilator
+5.034). Each run starts cold. The CSV records cycles, CPI, branch results,
+memory waits and hit rates. Disabled or unused structures have blank rates.
+The runner compares memory counts against a separate model of the executed
+address stream. Use +no_cache and +no_tlb on the simulator to reproduce
+ideal data memory. In Phase 2 mode names without a memory suffix disable both.
+
+| Pattern | Ideal CPI | Cache hit | TLB hit | Full CPI |
+|---|---:|---:|---:|---:|
+| Temporal | 1.2323 | 96.875% | 96.875% | 1.2929 |
+| Spatial | 1.2323 | 87.5% | 96.875% | 1.4141 |
+| Set conflicts | 1.2323 | 50% | 87.5% | 1.9596 |
+| Page stride | 1.2323 | 50% | 50% | 2.2020 |
+
+All four loops retire 99 instructions and issue 32 data requests. The
+baseline has zero wait states, so each cache or translation miss adds cycles.
+
 ## Project resources
 
 - [Course starter repository and setup guide](https://github.com/helmenier-cufe-fa26/eecg341-rv32i-core)

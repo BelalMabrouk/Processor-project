@@ -255,7 +255,7 @@ def main():
     with open(args.input, "r", encoding="utf-8") as f:
         words = assemble(f.read())
 
-    with open(out_path, "w", encoding="utf-8") as f:
+    with open(out_path, "w", encoding="utf-8", newline="\n") as f:
         for w in words:
             f.write(f"{w:08x}\n")
 

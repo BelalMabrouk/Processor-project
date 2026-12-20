@@ -3,7 +3,7 @@
 //
 // Phase 1 subset: R-type, I-type ALU ops, loads, stores, LUI,
 // AUIPC, JAL, JALR, and EBREAK (clean testbench halt).
-// Phase 2 adds: Branches (opcode 7'b1100011), ECALL, and
+// Phase 2 adds branches, ECALL, and
 // precise exception handling for illegal/misaligned accesses.
 // ============================================================
 module id_stage import rv32i_pkg::*; (
